@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  background: #f7fbff;
+  color: #0f172a;
+  line-height: 1.8;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Navbar */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+.brand a { font-weight: 700; color: #2563eb; font-size: 24px; }
+.links a { margin-left: 15px; font-weight: 600; color: #333; }
+.links a.active, .links a:hover { color: #2563eb; }
+
+/* Theme Toggle Button */
+.theme-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+/* Hero Section */
+.hero { 
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+}
+.hero-inner {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.hero .lead {
+  font-size: 1.5rem;
+  margin: 20px 0;
+}
+
+.buttons .btn {
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.btn.alt { background: transparent; border: 2px solid #2563eb; color: #2563eb; }
+.btn.alt:hover { background: #2563eb; color: white; }
+
+/* Profile Card */
+.profile-card {
+  text-align: center;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #2563eb;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  margin-bottom: 15px;
+}
+
+.profile-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.profile-card p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.profile-card .chip {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.profile-card .chip:hover { background: #1d4ed8; }
+
+/* Page Content */
+.page { padding: 120px 8% 50px; }
+.page h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 700; }
+.page h2 { font-size: 2.5rem; margin: 25px 0 10px; font-weight: 600; }
+.page ul { margin-top: 10px; list-style: disc; padding-left: 25px; }
+.page li { margin-bottom: 8px; font-size: 1.2rem; }
+
+/* Project Cards */
+.projects-grid { 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h4 { font-size: 1.5rem; margin-bottom: 10px; }
+.card p { color: #555; margin-bottom: 10px; }
+.card a { color: #2563eb; font-weight: 600; }
+
+/* Contact Form */
+form { max-width: 500px; margin-top: 20px; }
+form input, form textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+form button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+form button:hover { background: #1d4ed8; }
+
+/* Footer */
+footer { text-align: center; padding: 15px; background: #fff; color: #555; margin-top: 40px; font-size: 16px; }
+
+/* Dark Mode */
+body.dark { background: #0f172a; color: #f8fafc; }
+body.dark .nav { background: #1e293b; box-shadow: 0 2px 8px rgba(255,255,255,0.1); }
+body.dark .links a { color: #f1f5f9; }
+body.dark .links a.active, body.dark .links a:hover { color: #38bdf8; }
+body.dark .profile-card, body.dark .card, body.dark form input, body.dark form textarea {
+  background: #1e293b; color: white; border: 1px solid #334155;
+}
+body.dark footer { background: #1e293b; color: #94a3b8; }
+
+/* Typing Animation Cursor */
+#typing { border-right: 2px solid #2563eb; padding-right: 3px; }
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 2.8rem; }
+  .page h1 { font-size: 2.5rem; }
+}
